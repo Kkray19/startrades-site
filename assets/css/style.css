@@ -29,7 +29,7 @@
 /* ---------- Base ---------- */
 
 *, *::before, *::after { box-sizing: border-box; }
-h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 img { display: block; width: 100%; height: auto; }
 [hidden] { display: none !important; }
@@ -44,7 +44,7 @@ body {
   font: 400 1.125rem/1.5 "Special Gothic", "Helvetica Neue", Arial, sans-serif;
 }
 
-h1, h2, h3, .narrow {
+h1, h2, h3, h4, .narrow {
   font-weight: 700;
   font-stretch: 75%;
   letter-spacing: -0.012em;
@@ -115,13 +115,9 @@ a:hover { text-decoration-thickness: 4px; }
 
 .hero-text p { margin-top: 1.25rem; line-height: 1.4; }
 .hero-text .button { margin-top: 1.125rem; }
-.hero-photo img { aspect-ratio: 11 / 10; object-fit: cover; }
-
-/* ---------- Home: who we are ---------- */
-
-.who { padding: var(--space) var(--pad); }
-.who .lead { margin-top: 1.25rem; font-size: clamp(1.75rem, 3.3vw, 3.75rem); line-height: 1.08; text-wrap: balance; }
-.who .large { max-width: 34em; margin-top: 1.25rem; }
+/* The logo in its own colours, green on black */
+.hero-logo { display: grid; place-items: center; padding: 1.75rem var(--pad) 2rem; background: var(--ink); }
+.hero-logo img { width: min(62vw, 26rem); }
 
 /* ---------- Home: the 16 weeks ---------- */
 
@@ -139,7 +135,7 @@ a:hover { text-decoration-thickness: 4px; }
 .weeks h3 {
   margin-top: 0.4rem;
   font-weight: 600; font-stretch: 100%; font-size: clamp(1.125rem, 1.5vw, 1.625rem);
-  letter-spacing: 0; line-height: 1.25;
+  letter-spacing: 0; line-height: 1.25; text-wrap: balance;
 }
 .weeks ol { margin-top: 1rem; }
 .weeks li { font-size: clamp(1.5rem, 2.9vw, 3.25rem); }
@@ -161,17 +157,22 @@ a:hover { text-decoration-thickness: 4px; }
 .after p + p { margin-top: 1rem; }
 .after .large { max-width: 36em; }
 
-/* ---------- Home: team ---------- */
+/* ---------- Home: about us (the only place with photos) ---------- */
 
-.team { container-type: inline-size; padding-top: var(--space); padding-bottom: var(--space); }
-.team h2 { padding: 0 var(--pad) clamp(1.5rem, 2.8vw, 3rem); }
+.about { padding-top: var(--space); }
+.about > .thirds { padding: 0 var(--pad); }
+.about .lead { margin-top: 1.25rem; font-size: clamp(1.75rem, 3.3vw, 3.75rem); line-height: 1.08; text-wrap: balance; }
+.about .large { max-width: 34em; margin-top: 1.25rem; }
+
+.team { container-type: inline-size; padding: var(--space) 0; }
+.team-title { padding: 0 var(--pad) clamp(1.25rem, 2.2vw, 2.5rem); font-size: clamp(2rem, 3.4vw, 3.75rem); }
 
 /* Phone: photo beside the words. An open bio starts below the photo and uses the full width. */
 .person { --photo: 44cqi; --row: clamp(15.75rem, 48cqi, 24rem); display: grid; grid-template-columns: var(--photo) 1fr; }
 .person > img { height: var(--row); object-fit: cover; object-position: 50% 20%; }
 .person-text { padding: 0 var(--pad); }
 .person-head { min-height: calc(var(--row) - 3.25rem); padding-top: 0.875rem; }
-.person h3 { font-size: clamp(1.875rem, 4.6vw, 5rem); line-height: 0.95; }
+.person h4 { font-size: clamp(1.875rem, 4.6vw, 5rem); line-height: 0.95; }
 .person-head p { margin-top: 0.5rem; font-size: clamp(1.0625rem, 1.6vw, 1.75rem); line-height: 1.35; }
 summary {
   display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; list-style: none;
@@ -223,8 +224,6 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 .before-text > * + * { margin-top: 1.125rem; }
 .before-text p { max-width: 36em; }
 
-.wide-photo img { height: clamp(18rem, 46vw, 52rem); object-fit: cover; object-position: 50% 40%; }
-
 /* ---------- Terms and 404 ---------- */
 
 .terms { padding: clamp(1rem, 2vw, 2rem) var(--pad) var(--space); }
@@ -269,7 +268,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .thirds { display: grid; grid-template-columns: calc((100% + 2 * var(--pad)) / 3 - var(--pad)) 1fr; }
   .thirds > :last-child { margin-top: 0; }
 
-  /* First screen: words on green, the photo at full height from the very top */
+  /* First screen: words on green, the logo on black at full height from the very top */
   .hero { position: relative; }
   .hero-text {
     --measure: min(55vw - 2 * var(--pad), (100svh - var(--header) - 11.5rem) * 1.13);
@@ -281,10 +280,10 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .hero-text p { max-width: 22em; margin: 0; font-size: clamp(1.125rem, 1.45vw, 1.5rem); }
   .hero-text .button { flex: none; margin: 0; }
   .home .site-header { width: 55%; }
-  .hero-photo { position: absolute; top: calc(-1 * var(--header)); bottom: 0; right: 0; width: 45%; }
-  .hero-photo img { height: 100%; aspect-ratio: auto; object-position: 100% 60%; }
+  .hero-logo { position: absolute; top: calc(-1 * var(--header)); bottom: 0; right: 0; width: 45%; padding: 0; }
+  .hero-logo img { width: 84%; max-height: 80%; }
 
-  .who .lead { margin-top: 0; }
+  .about .lead { margin-top: 0; }
   .weeks ol { margin-top: -0.35rem; }
   .after .thirds { align-items: start; }
 

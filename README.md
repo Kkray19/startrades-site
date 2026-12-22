@@ -44,7 +44,9 @@ Those redirect pages live in folders with the same names.
 - Colors fill whole sections. Text is near-black on every color except wine, where it is white.
   Don't use the green for text on white: it is too light to read.
 - One typeface, Special Gothic. Headings use its narrow width.
-- Use real photos of the team. No stock or generated images.
+- The logo is the main image. Photos of the team appear only in "About us" on the home page.
+  No stock or generated images.
+- The logo is `assets/img/star.svg` (black) and `assets/img/star-green.svg` (green, for black backgrounds).
 
 ## Links
 
