@@ -1,26 +1,12 @@
-// Mobile menu toggle and the Discord invite link. No tracking, no libraries.
+// Shows the "Join the Discord" button once an invite link is set in config.js.
+// The rest of the site works without JavaScript. No tracking, no libraries.
 (function () {
-  document.documentElement.classList.add("js");
-
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      toggle.setAttribute("aria-label", open ? "Open menu" : "Close menu");
-      nav.classList.toggle("is-open", !open);
-    });
-  }
-
   var invite = typeof DISCORD_INVITE_URL === "string" ? DISCORD_INVITE_URL.trim() : "";
-  document.querySelectorAll("[data-discord-invite]").forEach(function (link) {
-    if (invite) {
-      link.href = invite;
-    } else {
-      link.removeAttribute("href");
-      link.setAttribute("aria-disabled", "true");
-      link.textContent = "Discord invite coming soon";
-    }
-  });
+  var ready = document.querySelector("[data-discord-ready]");
+  var soon = document.querySelector("[data-discord-soon]");
+  if (!invite || !ready || !soon) return;
+  if (!/^https?:\/\//i.test(invite)) invite = "https://" + invite; // "discord.gg/..." works too
+  ready.querySelector("a").href = invite;
+  ready.hidden = false;
+  soon.hidden = true;
 })();

@@ -1,17 +1,17 @@
 # Star Trades website
 
 The static site for [startrades.org](https://startrades.org), hosted on GitHub Pages.
-It is plain HTML and CSS with a few lines of JavaScript (the mobile menu and the Discord
-link). There is no framework, no build step and no tracking.
+It is plain HTML and CSS with a few lines of JavaScript (the Discord link). There is no
+framework, no build step and no tracking.
 
 ## Pages
 
-| URL | File |
-| --- | --- |
-| `/` | `index.html` |
-| `/plans/` | `plans/index.html` |
-| `/terms/` | `terms/index.html` |
-| any missing page | `404.html` |
+| URL | File | What it is |
+| --- | --- | --- |
+| `/` | `index.html` | Home |
+| `/plans/` | `plans/index.html` | Curriculum (the 16-week plan) |
+| `/terms/` | `terms/index.html` | Terms |
+| any missing page | `404.html` | |
 
 Old Wix addresses redirect to the new pages: `/pricing-plans/plans-pricing`,
 `/pricing-plans/list` and `/plans-pricing` go to `/plans/`, and `/general-4` goes to `/terms/`.
@@ -22,15 +22,35 @@ Those redirect pages live in folders with the same names.
 - **Text:** open the page's `index.html` and edit the words between the tags. The header and
   footer are repeated in every page (`index.html`, `plans/index.html`, `terms/index.html`,
   `404.html`), so change all four when you edit them.
+- **The 16 weeks:** the week titles appear twice, on the home page and on the Curriculum page
+  (which also lists the topics), so change both. The wording comes from the team's
+  curriculum document in Google Docs, which the Curriculum page links to.
 - **Discord invite link:** set `DISCORD_INVITE_URL` in `assets/js/config.js`. While it is empty,
-  the button on the Plans page says "Discord invite coming soon".
-- **Team photos and other images:** put the new file in `assets/img/` and update the `src` and
-  `alt` in the page. Keep photos small (the team photos are 480 × 480 JPEGs).
-  Full-resolution originals from the Wix site are kept in `assets/img/original/`.
-- **Colors and fonts:** `assets/css/style.css`. The colors are at the top (`:root`);
-  the neon green is `--green: #39ff14`.
-- **Terms and Services:** the legal text was copied word for word from the Wix site.
-  Don't change it without checking with whoever is responsible for it.
+  the Curriculum page says "Discord invite coming soon". Once a link is there, a
+  "Join the Discord" button takes its place.
+- **Team:** each person on the home page is one `<article class="person">` with a photo, a name,
+  one short line and the full bio inside `<details>`. To add someone, copy a whole block.
+  Keep the short line under about 95 characters.
+- **Photos:** the site uses `.webp` files in `assets/img/`. Team photos are cropped to 4:5 with
+  the face in the upper middle, in two sizes (480 pixels wide, and up to 960 if the original
+  allows). Full-resolution originals are in `assets/img/original/`,
+  along with a few pictures from the old site that are no longer used.
+- **Terms:** legal text. Don't change it without checking with whoever is responsible for it.
+
+## Design
+
+`assets/css/style.css` starts with the three rules behind the design, then the colors:
+
+- Green `#1fc050` is the brand color and phase 1 of the course. Pink `#ffb3d4`, vermilion
+  `#f04e23` and wine `#5b1a3d` are phases 2, 3 and 4. Use them only for their phase.
+- Colors fill whole sections. Text is near-black on every color except wine, where it is white.
+  Don't use the green for text on white: it is too light to read.
+- One typeface, Special Gothic. Headings use its narrow width.
+- The logo is the main image. Photos of the team appear only in "About us" on the home page.
+  No stock or generated images.
+- The logo is `assets/img/star.svg` (black) and `assets/img/star-green.svg` (green, for black backgrounds).
+
+## Links
 
 Links between pages are relative (`plans/`, `../terms/`), so the site works both at
 `https://startrades.org/` and at `https://kkray19.github.io/startrades-site/`.
@@ -56,5 +76,5 @@ removed from the Pages settings.
 
 ## Credits
 
-Fonts are self-hosted from Google Fonts under the SIL Open Font License
-(licenses in `assets/fonts/`): Syne, Wix Madefor Text, Lato and Trirong.
+Special Gothic is self-hosted under the SIL Open Font License
+(license in `assets/fonts/OFL-SpecialGothic.txt`).
