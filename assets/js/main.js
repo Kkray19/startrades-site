@@ -5,6 +5,7 @@
   var ready = document.querySelector("[data-discord-ready]");
   var soon = document.querySelector("[data-discord-soon]");
   if (!invite || !ready || !soon) return;
+  if (!/^https?:\/\//i.test(invite)) invite = "https://" + invite; // "discord.gg/..." works too
   ready.querySelector("a").href = invite;
   ready.hidden = false;
   soon.hidden = true;

@@ -13,6 +13,21 @@
   font-display: swap;
 }
 
+/* Until Special Gothic arrives (or if it never does), use a common font squeezed to the same size */
+@font-face {
+  font-family: "Fallback"; font-weight: 400; font-stretch: 100% 125%;
+  src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 95%; ascent-override: 97%; descent-override: 23%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fallback"; font-weight: 600 700; font-stretch: 100% 125%;
+  src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 95%;
+}
+@font-face {
+  font-family: "Fallback"; font-weight: 600 700; font-stretch: 75% 99%;
+  src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold"); size-adjust: 74%;
+}
+
 :root {
   --green: #1fc050;
   --pink: #ffb3d4;
@@ -42,7 +57,8 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 1.125rem/1.5 "Special Gothic", "Helvetica Neue", Arial, sans-serif;
+  font: 400 1.125rem/1.5 "Special Gothic", "Fallback", Arial, sans-serif;
+  overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4, .narrow {
@@ -60,7 +76,9 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 0.2em
 a:hover { text-decoration-thickness: 4px; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 
-.nowrap { white-space: nowrap; }
+/* Keeps a term like "long-term" on one line, unless it is wider than its column */
+.nowrap { display: inline-block; max-width: 100%; }
+.weeks li .nowrap { display: inline; white-space: nowrap; } /* so the link underline runs through it */
 
 /* Text for screen readers only */
 .vh {
@@ -75,9 +93,9 @@ a:hover { text-decoration-thickness: 4px; }
 .skip-link:focus { top: 0.5rem; }
 
 .button {
-  display: inline-flex; align-items: center; min-height: 3.75rem; padding: 0 1.875rem;
+  display: inline-flex; align-items: center; min-height: 3.75rem; max-width: 100%; padding: 0.75rem 1.875rem;
   background: var(--ink); color: var(--paper);
-  font-weight: 600; font-size: 1.25rem; text-decoration: none; white-space: nowrap;
+  font-weight: 600; font-size: 1.25rem; line-height: 1.2; text-decoration: none;
 }
 .button:hover { background: var(--paper); color: var(--ink); box-shadow: inset 0 0 0 3px var(--ink); }
 .button:focus-visible { outline-color: var(--ink); }
@@ -87,7 +105,7 @@ a:hover { text-decoration-thickness: 4px; }
 /* ---------- Header ---------- */
 
 .site-header {
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   min-height: var(--header); padding: 0 var(--pad);
   position: relative; z-index: 1; /* keeps the links clickable where the big headings reach up under them */
 }
@@ -96,7 +114,7 @@ a:hover { text-decoration-thickness: 4px; }
   font-weight: 700; font-stretch: 75%; font-size: 1.5rem; word-spacing: 0.06em; text-decoration: none; white-space: nowrap;
 }
 .logo img { width: 2.25rem; }
-.site-nav ul { display: flex; gap: clamp(0rem, 1.2vw, 1rem); margin-right: -0.45rem; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: clamp(0rem, 1.2vw, 1rem); margin-right: -0.45rem; }
 .site-nav a {
   white-space: nowrap;
   display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.45rem;
@@ -110,8 +128,9 @@ a:hover { text-decoration-thickness: 4px; }
 .hero-text { padding: 0.25rem var(--pad) 1.5rem; }
 
 /* The tagline is set solid: each line has its own letter width so that all four end together.
-   If the tagline ever changes, delete the four "nth-child" rules below. */
-.tagline { font-size: calc((100vw - 2 * var(--pad)) / 4.14); line-height: 0.9; white-space: nowrap; }
+   If the tagline ever changes, delete the four "nth-child" rules below and check it on a phone. */
+.hero { container-type: inline-size; }
+.tagline { font-size: calc((100cqi - 2 * var(--pad)) / 4.14); line-height: 0.9; margin-right: -0.12em; }
 .tagline span { display: block; }
 .tagline span:nth-child(1) { font-stretch: 86.75%; letter-spacing: -0.0139em; margin-left: -0.025em; }
 .tagline span:nth-child(2) { font-stretch: 107.5%; letter-spacing: -0.0157em; margin-left: -0.052em; }
@@ -137,7 +156,10 @@ a:hover { text-decoration-thickness: 4px; }
 
 .weeks .phase { padding: clamp(1.75rem, 3.2vw, 3.5rem) var(--pad); }
 .weeks .range { font-size: clamp(2.5rem, 4.6vw, 5.25rem); }
-.weeks h3 {
+.weeks h3 { line-height: inherit; }
+.weeks h3 span { display: block; }
+.weeks h3 .nowrap { display: inline-block; }
+.phase-title {
   margin-top: 0.4rem;
   font-weight: 600; font-stretch: 100%; font-size: clamp(1.125rem, 1.5vw, 1.625rem);
   letter-spacing: 0; word-spacing: 0; line-height: 1.25; text-wrap: balance;
@@ -146,12 +168,13 @@ a:hover { text-decoration-thickness: 4px; }
 .weeks li { font-size: clamp(1.5rem, 2.9vw, 3.25rem); }
 .weeks li a {
   display: grid; grid-template-columns: 1.3em 1fr; align-items: baseline;
-  padding-block: 0.32em; line-height: 1.02; text-decoration: none;
+  padding-block: 0.41em; line-height: 1.02; text-decoration: none;
 }
 .weeks li a > span:last-child {
-  text-decoration: underline 2px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.16em;
+  text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em;
+  text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
 }
-.weeks li a:hover > span:last-child { text-decoration: underline 4px currentColor; }
+.weeks li a:hover > span:last-child { text-decoration-thickness: 4px; text-decoration-color: currentColor; }
 
 .after { padding: var(--space) var(--pad) 0; }
 .after .thirds > div { margin-top: 1.75rem; }
@@ -169,15 +192,16 @@ a:hover { text-decoration-thickness: 4px; }
 .team-title { padding: 0 var(--pad) clamp(1.25rem, 2.2vw, 2.5rem); font-size: clamp(2.75rem, 11.6vw, 13rem); line-height: 0.9; }
 
 /* Phone: photo beside the words. An open bio starts below the photo and uses the full width. */
-.person { --photo: 44cqi; --row: clamp(15.75rem, 48cqi, 24rem); display: grid; grid-template-columns: var(--photo) 1fr; }
+.person { --photo: 44cqi; --row: clamp(15.75rem, 48cqi, 24rem); display: grid; grid-template-columns: var(--photo) minmax(0, 1fr); }
 .person > img { height: var(--row); object-fit: cover; object-position: 50% 20%; }
-.person-text { padding: 0 var(--pad); }
+.person:not(:has([open])) > img { height: 0; min-height: 100%; } /* bio closed: fill the row, however long the text */
+.person-text { min-height: var(--row); padding: 0 var(--pad); }
 .person-head { min-height: calc(var(--row) - 3.25rem); padding-top: 0.875rem; }
 .person h4 { font-size: clamp(1.875rem, 4.6vw, 5rem); line-height: 0.95; }
 .person-head p { margin-top: 0.5rem; font-size: clamp(1.0625rem, 1.6vw, 1.75rem); line-height: 1.35; }
 summary {
   display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; list-style: none;
-  font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.2em;
+  font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
 }
 summary::-webkit-details-marker { display: none; }
 summary:hover { text-decoration-thickness: 4px; }
@@ -188,25 +212,26 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 
 .plan-top { padding-bottom: var(--space); }
 .plan-top h1 {
-  padding: 0.02em var(--pad) 0.28em;
+  padding: 0.02em 0 0.28em var(--pad);
   font-size: 20.6vw; line-height: 0.9;
 }
 .plan-intro { padding: 0 var(--pad) 2rem; }
 .plan-intro h2 { font-size: clamp(2.25rem, 3.5vw, 4rem); }
 .plan-intro p { margin-top: 0.875rem; font-size: clamp(1.125rem, 1.45vw, 1.5rem); line-height: 1.42; }
-.plan-intro a:only-child:not(.button) { display: inline-block; padding-block: 0.5rem; font-weight: 600; }
+.plan-intro a:only-child:not(.button) { display: inline-block; padding-block: 0.6rem; font-weight: 600; }
 
 .jump a {
-  display: grid; grid-template-columns: 9.5rem 1fr; align-items: center; column-gap: 0.75rem;
+  display: grid; grid-template-columns: min(9.5rem, 44%) minmax(0, 1fr); align-items: center; column-gap: 0.75rem;
   min-height: clamp(4rem, 7.4vw, 8rem); padding: 0.75rem var(--pad); text-decoration-color: transparent;
 }
 .jump a:hover, .jump a:focus-visible { text-decoration-color: currentColor; }
 .jump a:focus-visible { outline-offset: -7px; }
-.jump .range { font-size: clamp(1.75rem, 4.4vw, 5rem); white-space: nowrap; }
+.jump .range { font-size: clamp(1.75rem, 4.4vw, 5rem); }
+.jump .name, .person-text { min-width: 0; }
 .jump .name { font-weight: 600; font-size: clamp(1.125rem, 1.7vw, 1.875rem); line-height: 1.2; text-wrap: balance; }
 
 .plan-phase { padding: clamp(3rem, 5vw, 5.5rem) var(--pad); }
-.plan-phase .range { font-size: 27vw; line-height: 0.76; letter-spacing: -0.02em; white-space: nowrap; }
+.plan-phase .range { font-size: 27vw; line-height: 0.76; letter-spacing: -0.02em; }
 .plan-phase .range span { display: block; margin-bottom: 0.4em; font-size: clamp(2rem, 3.4vw, 3.75rem); line-height: 0.8; letter-spacing: -0.012em; }
 .plan-phase h2 {
   margin-top: 1.5rem;
@@ -217,7 +242,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 .plan-phase .aside { max-width: 24em; margin-top: 1.25rem; font-weight: 600; line-height: 1.4; }
 
 .plan { margin-top: 2.75rem; }
-.plan > li { display: grid; grid-template-columns: 3.75rem 1fr; scroll-margin-top: 1.5rem; }
+.plan > li { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); scroll-margin-top: 1.5rem; }
 .plan > li + li { margin-top: 2.25rem; }
 .plan .num { font-size: clamp(3rem, 5.2vw, 6rem); line-height: 0.78; letter-spacing: -0.03em; }
 .plan h3 { font-size: clamp(1.75rem, 2.7vw, 3.125rem); line-height: 1; margin-top: -0.08em; text-wrap: balance; }
@@ -243,13 +268,13 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 
 .not-found { padding: clamp(1rem, 4vw, 4rem) var(--pad) var(--space); }
 .not-found h1 { padding-bottom: 0.08em; font-size: clamp(4.5rem, 15vw, 17rem); line-height: 0.86; }
-.not-found p { margin: 1.5rem 0; }
+.not-found p { margin: calc(1rem + 1.5vw) 0 1.5rem; }
 
 /* ---------- Footer ---------- */
 
 .site-footer { flex: 1 0 auto; padding: var(--space) var(--pad) 1.5rem; background: var(--green); }
 .contact { font-size: clamp(1.75rem, 9.4vw, 3rem); line-height: 1.1; }
-.contact a { display: block; width: fit-content; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
+.contact a { display: block; width: fit-content; max-width: 100%; padding-block: 0.1em; overflow-wrap: anywhere; text-decoration-thickness: 3px; text-underline-offset: 0.12em; }
 .contact a:hover { text-decoration-thickness: 6px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1.25rem; }
 .footer-links a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
@@ -273,7 +298,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 }
 
 @media (min-width: 40rem) {
-  .plan-top h1 { font-size: 15.2vw; white-space: nowrap; }
+  .plan-top h1 { font-size: 15.2vw; }
 }
 
 /* ---------- Tablets: phone layout, but sized for the room there is ---------- */
@@ -281,13 +306,13 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 @media (min-width: 40rem) and (max-width: 59.99rem) {
   .weeks-title h2 { font-size: 14vw; }
   .weeks .range { font-size: 7vw; }
-  .weeks h3 { font-size: 1.375rem; }
+  .phase-title { font-size: 1.375rem; }
   .weeks li { font-size: 4.6vw; }
   .person-head { min-height: 0; }
   .person h4 { font-size: 6.4vw; }
   .person-head p { font-size: 1.375rem; }
   .person details p { margin-left: 0; padding: 0.5rem 0 1.5rem; }
-  .jump a { grid-template-columns: 12rem 1fr; }
+  .jump a { grid-template-columns: max(10.5rem, 21vw) 1fr; }
   .plan > li { grid-template-columns: 5.5rem 1fr; }
   .plan > li > div { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
   .plan ul { margin-top: 0; }
@@ -319,12 +344,13 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .hero-logo img { width: 84%; max-height: 80%; }
 
   .about .lead { margin-top: 0; }
-  .weeks ol { margin-top: -0.35rem; }
+  .weeks .thirds > ol { margin-top: -0.65vw; }
   .after .thirds { align-items: start; }
   .after .thirds > div { margin-top: 0; }
+  .after .button { max-width: calc(100% - 1.25rem); }
 
   .person { --row: 22cqi; --photo: calc(33.333cqi - 2.25rem); grid-template-columns: 33.333cqi 1fr; position: relative; }
-  .person > img { position: absolute; inset: 0 auto 0 0; width: var(--photo); height: 100%; object-position: 50% var(--face, 0%); }
+  .person > img, .person:not(:has([open])) > img { position: absolute; inset: 0 auto 0 0; width: var(--photo); height: 100%; object-position: 50% var(--face, 0%); }
   .person-text { grid-column: 2; min-height: var(--row); padding: clamp(1.25rem, 2.4vw, 3rem) var(--pad) 1.25rem 0; }
   .person-head { min-height: 0; padding: 0; }
   .person h4 { font-size: clamp(4rem, 7.2vw, 8rem); line-height: 0.9; }
@@ -346,4 +372,29 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .contact { display: grid; grid-template-columns: calc((100% + 2 * var(--pad)) / 3 - var(--pad)) 1fr; font-size: clamp(3rem, 4vw, 4.5rem); }
   .contact a { justify-self: start; }
   .footer-links, .site-footer > p:last-child { margin-left: calc((100% + 2 * var(--pad)) / 3 - var(--pad)); }
+}
+
+@media (min-width: 60rem) and (max-width: 68rem) { .after .button { padding-inline: 1rem; } }
+
+/* ---------- Phones held sideways and short windows: tagline on two lines ---------- */
+
+@media (min-width: 40rem) and (max-width: 59.99rem) and (orientation: landscape) {
+  .tagline { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 0.25em; font-size: calc((100cqi - 2 * var(--pad)) / 8.6); }
+  .hero-foot { display: flex; align-items: end; justify-content: space-between; gap: 2rem; margin-top: 1rem; }
+  .hero-text p { max-width: 30em; margin: 0; }
+  .hero-text .button { flex: none; margin: 0; }
+}
+
+/* ---------- High-contrast mode and printing ---------- */
+
+@media (forced-colors: active) {
+  .button { border: 2px solid; }
+  .site-nav a:not([aria-current]) { text-decoration: none; }
+}
+@media (forced-colors: active) and (prefers-color-scheme: dark) {
+  .logo img { filter: invert(1); }
+}
+@media print {
+  .phase { --fg: var(--ink); }
+  .button { border: 2px solid; background: none; color: var(--ink); }
 }

@@ -30,9 +30,11 @@ Those redirect pages live in folders with the same names.
   "Join the Discord" button takes its place.
 - **Team:** each person on the home page is one `<article class="person">` with a photo, a name,
   one short line and the full bio inside `<details>`. To add someone, copy a whole block.
+  Keep the short line under about 95 characters.
 - **Photos:** the site uses `.webp` files in `assets/img/`. Team photos are cropped to 4:5 with
   the face in the upper middle, in two sizes (480 pixels wide, and up to 960 if the original
-  allows). Full-resolution originals are in `assets/img/original/`.
+  allows). Full-resolution originals are in `assets/img/original/`,
+  along with a few pictures from the old site that are no longer used.
 - **Terms:** legal text. Don't change it without checking with whoever is responsible for it.
 
 ## Design
