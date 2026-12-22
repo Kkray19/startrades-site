@@ -171,7 +171,7 @@ a:hover { text-decoration-thickness: 4px; }
   padding-block: 0.41em; line-height: 1.02; text-decoration: none;
 }
 .weeks li a > span:last-child {
-  text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em;
+  text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; text-wrap: balance;
   text-decoration-color: color-mix(in srgb, currentColor 65%, transparent);
 }
 .weeks li a:hover > span:last-child { text-decoration-thickness: 4px; text-decoration-color: currentColor; }
@@ -226,6 +226,8 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 }
 .jump a:hover, .jump a:focus-visible { text-decoration-color: currentColor; }
 .jump a:focus-visible { outline-offset: -7px; }
+.jump a:hover .nowrap, .jump a:focus-visible .nowrap { text-decoration-line: underline; text-decoration-thickness: 2px; }
+.jump a:hover .nowrap { text-decoration-thickness: 4px; }
 .jump .range { font-size: clamp(1.75rem, 4.4vw, 5rem); }
 .jump .name, .person-text { min-width: 0; }
 .jump .name { font-weight: 600; font-size: clamp(1.125rem, 1.7vw, 1.875rem); line-height: 1.2; text-wrap: balance; }
@@ -262,9 +264,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 .terms-body { max-width: 38em; margin-top: 2rem; }
 .terms-body h2 { margin-top: 2.25rem; font-size: clamp(1.625rem, 2vw, 2.125rem); line-height: 1.1; }
 .terms-body h2:first-child { margin-top: 0; }
-.terms-body p, .terms-body ul { margin-top: 0.75rem; }
-.terms-body ul { padding-left: 1.25em; list-style: disc; }
-.terms-body li + li { margin-top: 0.35rem; }
+.terms-body p { margin-top: 0.75rem; }
 
 .not-found { padding: clamp(1rem, 4vw, 4rem) var(--pad) var(--space); }
 .not-found h1 { padding-bottom: 0.08em; font-size: clamp(4.5rem, 15vw, 17rem); line-height: 0.86; }
@@ -291,7 +291,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 
 /* Smallest phones: the menu gets its own row under the logo */
 @media (max-width: 23.99rem) {
-  .site-header { flex-wrap: wrap; height: auto; min-height: 0; padding-block: 0.5rem 0; }
+  .site-header { min-height: 0; padding-block: 0.5rem 0; }
   .site-nav { width: 100%; }
   .site-nav ul { margin: 0 0 0 -0.3rem; gap: 0.75rem; }
   .site-nav a { padding: 0 0.3rem; }
@@ -327,7 +327,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
 
   /* First screen: words on green, the logo on black at full height from the very top */
   .home {
-    --measure: min(55vw - 2 * var(--pad), (100svh - var(--header) - 11.5rem) * 1.13);
+    --measure: min(max(33rem, 55vw - 2 * var(--pad)), (100svh - var(--header) - 11.5rem) * 1.13);
     --panel: calc(max(33rem, var(--measure)) + 2 * var(--pad)); /* green as wide as the tagline needs */
   }
   .hero { position: relative; }
@@ -340,11 +340,12 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .hero-text p { max-width: 22em; margin: 0; font-size: clamp(1.125rem, 1.45vw, 1.5rem); }
   .hero-text .button { flex: none; margin: 0; }
   .home .site-header { width: var(--panel); }
-  .hero-logo { position: absolute; top: calc(-1 * var(--header)); bottom: 0; right: 0; left: calc(var(--panel) - 1px); padding: 0; } /* 1px overlap: no hairline gap */
+  .hero-logo { grid-template-rows: 100%; z-index: 2; position: absolute; top: calc(-1 * var(--header)); bottom: 0; right: 0; left: calc(var(--panel) - 1px); padding: 0; } /* 1px overlap: no hairline gap */
   .hero-logo img { width: 84%; max-height: 80%; }
 
   .about .lead { margin-top: 0; }
-  .weeks .thirds > ol { margin-top: -0.65vw; }
+  .weeks .thirds > ol { margin-top: 0.15rem; }
+  .weeks .thirds > :first-child, .before h2, .terms h1 { padding-right: 2rem; } /* keep clear of the right column */
   .after .thirds { align-items: start; }
   .after .thirds > div { margin-top: 0; }
   .after .button { max-width: calc(100% - 1.25rem); }
@@ -361,7 +362,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .plan-top .thirds { grid-template-columns: calc((100% + var(--pad)) / 3 - var(--pad)) 1fr; padding-left: var(--pad); }
   .jump a { grid-template-columns: 21vw 1fr; padding-inline: clamp(1rem, 1.6vw, 2rem) var(--pad); }
 
-  .plan-phase .range { font-size: 15vw; }
+  .plan-phase .range { font-size: 15vw; margin-right: -2rem; }
   .phase-name { position: sticky; top: 2.5rem; align-self: start; padding-right: 2rem; }
   .plan > li { grid-template-columns: 6.6vw 1fr; }
   .plan > li + li { margin-top: clamp(2.5rem, 3.6vw, 4.25rem); }
@@ -369,7 +370,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .plan ul { margin-top: 0; }
   .plan .aside { grid-column: 2; }
 
-  .contact { display: grid; grid-template-columns: calc((100% + 2 * var(--pad)) / 3 - var(--pad)) 1fr; font-size: clamp(3rem, 4vw, 4.5rem); }
+  .contact { display: grid; grid-template-columns: calc((100% + 2 * var(--pad)) / 3 - var(--pad)) 1fr; align-items: baseline; font-size: clamp(2.5rem, 4vw, 4.5rem); }
   .contact a { justify-self: start; }
   .footer-links, .site-footer > p:last-child { margin-left: calc((100% + 2 * var(--pad)) / 3 - var(--pad)); }
 }
@@ -385,6 +386,22 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .hero-text .button { flex: none; margin: 0; }
 }
 
+/* ---------- iPad upright: a little more air under the big tagline ---------- */
+
+@media (min-width: 40rem) and (max-width: 59.99rem) and (orientation: portrait) {
+  .hero-text p { margin-top: 2.25rem; }
+}
+
+/* ---------- Text enlarged to about 200% on a phone: one column ---------- */
+
+@media (max-width: 17rem) {
+  .plan > li, .jump a, .person { grid-template-columns: minmax(0, 1fr); }
+  .plan > li { row-gap: 0.75rem; }
+  .person > img, .person:not(:has([open])) > img { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .person-text, .person-head { min-height: 0; }
+  .person details p { margin-left: 0; }
+}
+
 /* ---------- High-contrast mode and printing ---------- */
 
 @media (forced-colors: active) {
@@ -395,6 +412,7 @@ details:not([open]) .if-open, details[open] .if-closed { display: none; }
   .logo img { filter: invert(1); }
 }
 @media print {
-  .phase { --fg: var(--ink); }
+  .phase { --bg: transparent; --fg: var(--ink); }
+  .plan-phase .range { break-inside: avoid; break-after: avoid; }
   .button { border: 2px solid; background: none; color: var(--ink); }
 }
